@@ -185,13 +185,9 @@ function ReadStep({ m, lessonBody, minutes }: { m: Module; lessonBody: string; m
   const p = useProgress();
   return (
     <>
-      <div className="step-intro">
-        <BookOpen size={18} aria-hidden />
-        <div>
-          <b>Read the lesson</b>
-          <span>{minutes ? `About ${minutes} minutes. ` : ""}Do the "Try it" before opening its answer. Then tick what you can explain.</span>
-        </div>
-      </div>
+      <kr-guide className="kr-announce" name="pip">
+        {minutes ? `About ${minutes} minutes. ` : ""}Read this one so you can explain it. Do the "Try it" before opening its answer. At the Check step I'll ask you questions, and you answer before you see the answers.
+      </kr-guide>
       {lessonBody ? <Markdown className="lesson-prose">{lessonBody.replace(/^# .+\n+/, "")}</Markdown> : <p className="muted">The written lesson for this module isn't in yet. Use the topics below and ask the tutor to teach them.</p>}
       <section className="panel">
         <h3>Can you explain these without your notes?</h3>
@@ -378,13 +374,9 @@ function CheckStep({ m, checks }: { m: Module; checks: { q: string; a: string }[
   const got = checks.filter((_, i) => p.checks[`${m.id}:${i}`] === true).length;
   return (
     <>
-      <div className="step-intro">
-        <ListChecks size={18} aria-hidden />
-        <div>
-          <b>Check yourself</b>
-          <span>Answer each one out loud or on paper first, then reveal and grade yourself honestly. Misses go to your review list.</span>
-        </div>
-      </div>
+      <kr-guide className="kr-announce" name="pip" mood="think">
+        Now tell it back to me. Answer each one out loud or on paper first, then reveal and grade yourself honestly. Misses go to your review list.
+      </kr-guide>
       {checks.length === 0 && <p className="muted">No questions for this module yet. Ask the tutor to quiz you.</p>}
       <div className="quiz">
         {checks.map((c, i) => {

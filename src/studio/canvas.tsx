@@ -2,6 +2,7 @@ import { BaseEdge, EdgeLabelRenderer, Handle, Position, getBezierPath, type Edge
 import { Binary, Bot, CircleCheck, Cpu, Database, DoorOpen, GitFork, Layers, ListOrdered, MessageSquare, Network, Rows3, Scale, Search, ShieldCheck, Sparkles, SpellCheck, Table2, UserCheck, Wrench, Zap, type LucideIcon } from "lucide-react";
 import { poolOf } from "./simulate";
 import { memo } from "react";
+import { Packet } from "../ui/Packet";
 import { KINDS, TIERS } from "./catalog";
 import type { NodeKind, NodeParams, NodeStats } from "./types";
 
@@ -131,9 +132,9 @@ export function StudioEdgeView({ id, sourceX, sourceY, targetX, targetY, sourceP
     <>
       <BaseEdge id={id} path={path} markerEnd={markerEnd} className={`se${data?.active ? " active" : ""}${selected ? " sel" : ""}`} style={{ strokeWidth: width }} />
       {data?.active && (
-        <circle r={5} className="se-packet">
+        <Packet who="relay" size={18}>
           <animateMotion dur="0.7s" repeatCount="indefinite" path={path} />
-        </circle>
+        </Packet>
       )}
       {data?.showWeight && (
         <EdgeLabelRenderer>

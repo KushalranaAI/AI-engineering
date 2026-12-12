@@ -68,8 +68,6 @@
 .sim-visual { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; min-width: 0; display: flex; flex-direction: column; gap: 14px; container: vis / inline-size; }
 .sim-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .sim-toolbar .sim-legend { margin-left: auto; }
-.sim-explain { background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: var(--r-lg); padding: 14px 18px; }
-.sim-explain h4 { color: var(--accent-strong); margin-bottom: 6px; }
 .sim-explain-body p { margin: 0 0 0.5em; color: var(--text-2); font-size: 0.92rem; line-height: 1.6; }
 .sim-explain-body p:last-child { margin-bottom: 0; }
 .sim-explain-body b { color: var(--text); font-weight: 650; }

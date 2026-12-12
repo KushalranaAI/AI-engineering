@@ -15,7 +15,6 @@
   --ph-production: #22d3ee;
   --ph-frontier: #fb7185;
   --ph-interview: #94a3b8;
-  --display: var(--font);
 }
 :root[data-theme="light"] {
   --ph-foundations: #7c5cff;

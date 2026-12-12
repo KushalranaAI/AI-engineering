@@ -1,5 +1,11 @@
 # Design system: Learn in Public
 
+> **The visual system is now Lantern.** Its rules (night-first indigo, violet for action, amber only for what the
+> learner has lit, the cast of characters, recall at the end of a lesson) and the full list of shared files are in
+> [`src/design/DESIGN.md`](../src/design/DESIGN.md); wiring steps are in `src/design/INTEGRATION.md`. The shared files
+> are now synced from `design-system/design/` with `node design-system/sync.mjs`. Where this page and that one
+> disagree, that one wins. The structure and behaviour sections below still apply.
+
 Learn in Public is a family of seven roadmaps by Kushal Rana, plus a hub page that ties them together:
 
 | Roadmap | Stack | Glyph in the logo tile |
@@ -36,11 +42,11 @@ specific to that app. **Never fork them inside one app.** Never write a raw colo
 
 ## Look
 
-- **Dark first.** `--bg #0a0c10`, panels step up in layers (`--bg-2`, `--panel`, `--panel-2`, `--panel-3`), hairline borders (`--line`, `--line-2`).
-- **One accent: emerald** (`--accent #10b981`, `--accent-strong #34d399`). Used for actions, the active nav item, links, progress and the logo. Status colours (`--good`, `--warm`, `--hot`, `--bad`) carry meaning only; `--ai` marks AI features.
-- **Light is a toggle**, not a default: `<html data-theme="light">`, same layout, emerald deepened for contrast. Code blocks stay dark in both themes.
-- **Type:** Inter Variable for text, JetBrains Mono Variable for code. Body 14.5px. Headings tight (`letter-spacing -0.025em`), weight 650 to 700. Eyebrows are 0.72rem, uppercase, emerald.
-- **Shape:** radii 8 / 12 / 16 (`--r-sm`, `--r`, `--r-lg`). Hover lifts a card 2px. One easing curve (`--ease`). Respect `prefers-reduced-motion`.
+- **Night first.** `--bg #100f24` (deep indigo), panels step up in layers (`--bg-2`, `--panel`, `--panel-2`, `--panel-3`), hairline borders (`--line`, `--line-2`).
+- **One accent: violet** (`--accent #9d8cff`, `--accent-strong #b9acff`). Used for actions, the active nav item, links, progress and the logo. Amber (`--glow`) is only for the learner's memory. Status colours (`--good`, `--warm`, `--hot`, `--bad`) carry meaning only; `--ai` marks AI features.
+- **Light is a toggle**, not a default: `<html data-theme="light">`, same layout on warm paper, violet deepened for contrast. Code blocks stay dark in both themes.
+- **Type:** Fraunces for titles (`--display`), Inter Variable for text, JetBrains Mono Variable for code. Body 14.5px. Headings tight (`letter-spacing -0.025em`), weight 650 to 700. Eyebrows are 0.72rem, uppercase, violet.
+- **Shape:** radii 10 / 14 / 20 (`--r-sm`, `--r`, `--r-lg`). Hover lifts a card 2px. One easing curve (`--ease`). Respect `prefers-reduced-motion`.
 
 ## Structure
 
@@ -48,14 +54,14 @@ specific to that app. **Never fork them inside one app.** Never write a raw colo
    **Roadmaps switcher** (`<kr-roadmaps>`), a spacer, then search, progress, theme toggle and the AI chip. Course
    outlines (module or day lists) sit **beside** lessons, never in the global nav.
 2. **Page:** `eyebrow` → `h1` → `lead` → content, centred at 1120px (`.page`, `.page.narrow`, `.page.wide`).
-3. **Home:** hero (eyebrow, heading with the word *building* in the emerald gradient via `<em>`, lead, primary +
+3. **Home:** hero (eyebrow, heading with the word *building* in the accent gradient via `<em>`, lead, primary +
    secondary button, stats row, animated diagram with three metric tiles), then "Four ways in" entry cards, then "How it
    works" steps. A returning learner also gets "Pick up where you left off" resume cards. Near the end: **"Where to go
    next"** (`<kr-next-roadmap>`), or, in the three LLM-stage apps, the "Which path should I take?" guide, which names
    the family stage it belongs to.
 4. **Credit strip, 30px, every page:** "Built by Kushal Rana · Part of Learn in Public" and five icon links
    (portfolio, LinkedIn, X, Medium, YouTube). Below 560px it shortens to "Kushal Rana · Learn in Public".
-5. **Logo:** the emerald rounded tile is the family mark. Each app keeps its own glyph inside it (table above; the
+5. **Logo:** the violet rounded tile is the family mark. Each app keeps its own glyph inside it (table above; the
    glyphs live in `roadmaps.js`).
 
 ## Behaviour

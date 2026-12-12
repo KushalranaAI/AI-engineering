@@ -1,7 +1,7 @@
 /* Shared building blocks for the simulators: controls, readouts, the page frame and a tiny SVG chart. */
 import { useId, useMemo, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Lightbulb, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 /* ---------------------------------------------------------------- Slider */
 
@@ -202,12 +202,9 @@ export function SimFrame({ controls, children, readouts, explain, realLife, tool
             {toolbar && <div className="sim-toolbar">{toolbar}</div>}
             {children}
           </section>
-          <section className="sim-explain" aria-live="polite">
-            <h4>
-              <Lightbulb size={13} aria-hidden /> What you're seeing
-            </h4>
+          <kr-guide className="kr-host" name="relay" size={84} aria-live="polite">
             <div className="sim-explain-body">{explain}</div>
-          </section>
+          </kr-guide>
           {realLife && (
             <p className="sim-real">
               <Sparkles size={14} aria-hidden />

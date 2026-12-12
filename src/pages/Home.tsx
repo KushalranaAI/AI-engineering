@@ -6,7 +6,9 @@ import { useChatSource } from "../chat/store";
 import { SIMS } from "../sims/sims-list";
 import { FLOW, currentStep, dueCards, levelFraction, nextModule, projectFraction, projectStepCount, sessionsDone, streak, useProgress } from "../state/progress";
 import { moduleHref } from "../ui/CourseLayout";
+import { Packet } from "../ui/Packet";
 import PathGuide from "../ui/PathGuide";
+import type { Place } from "../design/world.js";
 
 const STEP_LABEL = { read: "Read", relate: "Relate", build: "Build", check: "Check" } as const;
 
@@ -33,9 +35,9 @@ function HeroDiagram() {
           <g key={i}>
             <path d={d} className="hero-wire" />
             {[0, 1, 2].map((k) => (
-              <circle key={k} r="3" className="hero-dot">
+              <Packet key={k} who="relay" size={17}>
                 <animateMotion dur="1.8s" repeatCount="indefinite" begin={`${-k * 0.6 - i * 0.2}s`} path={d} />
-              </circle>
+              </Packet>
             ))}
           </g>
         ))}
@@ -88,6 +90,15 @@ export function Home() {
     const f = projectFraction(p, pr.id);
     return f > 0 && f < 1;
   });
+  // the world map: one stop per level, lit as its modules are finished
+  const places: Place[] = LEVELS.map((l) => ({
+    id: l.number,
+    num: l.number,
+    title: l.title,
+    href: `#${moduleHref(l.modules.find((m) => !p.modules[m.id]) ?? l.modules[0])}`,
+    done: l.modules.filter((m) => p.modules[m.id]).length,
+    total: Math.max(1, l.modules.length),
+  }));
   useChatSource("home", {
     label: "Home",
     suggestions: ["I'm a backend developer. Where should I start?", "What does an AI engineer do day to day?", "How long will this path take at an hour a day?"],
@@ -118,6 +129,14 @@ export function Home() {
         </div>
         <HeroDiagram />
       </section>
+
+      <kr-world
+        current="ai"
+        ref={(el: (HTMLElement & { places: Place[] }) | null) => void (el && (el.places = places))}
+        here={level ? String(level.number) : undefined}
+        resume-href={next ? `#${next.projectId ? moduleHref(next) : `/learn/${next.id}/${step}`}` : undefined}
+        resume-label={next ? `Module ${next.id}: ${next.title}` : undefined}
+      />
 
       {started && (
         <section className="resume">

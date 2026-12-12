@@ -55,7 +55,6 @@ function Nav() {
         {LINKS.map(({ to, label, icon: Icon, match }) => (
           <NavLink key={to} to={to} className={() => (match.some((m) => pathname.startsWith(m)) ? "active" : "")}>
             <Icon size={16} aria-hidden /> <span className="nav-label">{label}</span>
-            {to === "/practice" && due > 0 && <span className="nav-badge" aria-label={`${due} cards due`}>{due > 99 ? "99+" : due}</span>}
           </NavLink>
         ))}
       </nav>
@@ -66,6 +65,7 @@ function Nav() {
         resume-href={next ? `#${next.projectId ? moduleHref(next) : `/learn/${next.id}/${currentStep(p, next)}`}` : undefined}
         resume-label={next ? `Module ${next.id}: ${next.title}` : undefined}
       />
+      <kr-lantern world="ai" href="#/practice" due={due} />
       <span className="grow" />
       <NavLink to="/progress" className={({ isActive }) => `nav-progress${isActive ? " active" : ""}`} title="Your progress">
         <BarChart3 size={15} aria-hidden /> <span className="nav-label">{st > 0 ? `${st}-day streak` : "Progress"}</span>
