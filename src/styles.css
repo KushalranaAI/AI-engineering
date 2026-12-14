@@ -508,15 +508,51 @@ details.privacy summary, .more summary { cursor: pointer; color: var(--muted); }
   .stat-cards { grid-template-columns: 1fr 1fr; }
   .level-bar { grid-template-columns: 24px 1fr 44px; }
   .level-bar .meter { display: none; }
-  .learn-progress { align-items: stretch; width: 100%; }
+  .learn-progress { align-items: stretch; width: 100%; min-width: 0; }
+  .project-head { margin-bottom: 22px; }
+  .sprint-control > .grow { flex-basis: 200px; }
+  .sprint-control input[type="date"] { flex: 1 1 160px; min-height: 40px; }
+}
+/* phones: the hero picture keeps its numbers (smaller) instead of an empty band, and its nodes stay inside the frame */
+@media (max-width: 640px) {
+  .hero-metrics { display: flex; gap: 6px; left: 8px; right: 8px; bottom: 8px; }
+  .hero-metrics span { min-width: 0; padding: 6px 8px; }
+  .hero-metrics b { font-size: 0.8rem; white-space: nowrap; }
+}
+@media (max-width: 480px) {
+  .grade { gap: 6px; }
+  .grade .btn { flex: 1 1 0; min-width: 0; padding-left: 6px; padding-right: 6px; }
+  .grade .btn:not(:only-child) svg { display: none; }
+  .hero-node { min-width: 0; width: 17%; padding: 6px 2px; font-size: 0.66rem; transform: translate(-15%, -2px); }
+}
+/* phones: every top-bar item stays visible on one row; the four section links share the room that is left instead of scrolling out of sight */
+@media (max-width: 480px) {
+  .nav { gap: 0; padding: 0 6px; }
+  .nav > .grow { display: none; }
+  .nav nav { flex: 1 1 0; gap: 0; overflow: visible; }
+  .nav nav a { flex: 1 1 0; min-width: 0; justify-content: center; padding: 12px 0; }
+  .nav-progress { padding: 12px 8px; }
+  .ai-chip { padding: 9px; }
+  .nav .icon-btn { width: 32px; }
+}
+/* small screens: the chat button and the Outline button sit above the footer, and above the step bar on pages that have one, so they cover neither */
+@media (max-width: 1000px) {
+  .app { --float-b: 40px; }
+  .app:has(.flow-bar) { --float-b: 112px; }
+  .chat-fab, .course-toggle { bottom: var(--float-b); }
+  .chat { bottom: calc(var(--float-b) + 60px); height: min(600px, calc(100dvh - var(--float-b) - 124px)); }
 }
 
 /* touch: comfortable targets where a control is small on its own */
 .linkish { padding: 6px 4px; margin: -6px -4px; }
 @media (max-width: 1000px), (pointer: coarse) {
-  .cs-caret { width: 34px; height: 36px; }
+  .cs-caret { width: 40px; height: 40px; }
   .check-row input { width: 22px; height: 22px; margin-top: 0; }
-  .icon-btn.sm { width: 34px; height: 34px; }
+  .icon-btn, .icon-btn.sm { width: 40px; height: 40px; }
+  .nav nav a, .nav-progress { min-height: 40px; }
+  .btn, .yesno button, .chips-row button, .segmented button, .cb-copy { min-height: 40px; }
+  .cb-copy { padding: 3px 12px; }
+  .cs-level-link, .cs-mod { padding-top: 10px; padding-bottom: 10px; }
 }
 @media (max-width: 1000px), (pointer: coarse) {
   input.switch { width: 44px; height: 26px; }

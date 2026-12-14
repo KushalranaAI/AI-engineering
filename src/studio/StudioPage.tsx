@@ -366,6 +366,7 @@ function Studio() {
 
   return (
     <div className="studio">
+      <kr-desktop-only what="The Studio" back-href="#/learn" back-label="Back to the lessons" />
       <div className="studio-bar">
         <button className="btn small" onClick={() => setShowPresets(true)}>
           <LayoutTemplate size={14} /> {jr ? jr.journey.title : preset ? preset.title : "Custom design"}
