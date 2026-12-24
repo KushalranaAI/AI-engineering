@@ -267,25 +267,19 @@ export function projectFraction(p: Pick<ProgressData, "steps">, projectId: strin
 }
 export const projectsShipped = (p: Pick<ProgressData, "steps">) => PROJECTS.filter((pr) => projectFraction(p, pr.id) === 1).length;
 
-/** flashcards due today (unseen cards from levels the learner has reached count as due) */
-export function dueCards(p: Pick<ProgressData, "cards" | "modules" | "startLevel">) {
-  const reached = new Set(LEVELS.filter((l) => l.number <= Math.max(p.startLevel, ...MODULES.filter((m) => p.modules[m.id]).map((m) => levelOfModule(m.id).number))).map((l) => l.number));
+/** flashcards the learner has answered at least once that are due today. This is the count shown as "Review". */
+export function dueCards(p: Pick<ProgressData, "cards">) {
   const t = today();
   return FLASHCARDS.filter((c) => {
     const s = p.cards[c.id];
-    return s ? s.due <= t : reached.has(c.level);
+    return !!s && s.due <= t;
   });
 }
 
-export function streak(days: Record<string, number>, now = new Date()): number {
-  const d = new Date(now);
-  if (!days[today(d)]) d.setDate(d.getDate() - 1);
-  let n = 0;
-  while (days[today(d)]) {
-    n++;
-    d.setDate(d.getDate() - 1);
-  }
-  return n;
+/** unseen flashcards from levels the learner has reached: offered in Practice as new, never counted as due */
+export function newCards(p: Pick<ProgressData, "cards" | "modules" | "startLevel">) {
+  const reached = Math.max(p.startLevel, ...MODULES.filter((m) => p.modules[m.id]).map((m) => levelOfModule(m.id).number));
+  return FLASHCARDS.filter((c) => !p.cards[c.id] && c.level <= reached);
 }
 
 /** does this module have a Relate/Build layer? */

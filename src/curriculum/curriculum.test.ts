@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FLASHCARDS, LEVELS, MODULES, PHASES, PROJECTS, QUESTIONS, TOTAL_SESSIONS, practiceFor } from "./index";
 import { allGuides, guideFor } from "./guides";
-import { allLessons, lessonFor, parseLesson, splitChecks } from "./lessons";
+import { allLessons, lessonFor, parseLesson, readMinutes, splitChecks } from "./lessons";
 import { SPRINT_DAYS, sprintPlan } from "./sprint";
 
 describe("curriculum data", () => {
@@ -82,11 +82,19 @@ describe("lessons", () => {
   it("parses frontmatter and splits the quiz out of the body", () => {
     const raw = `---\nmodule: "9.9"\ntitle: "T"\nminutes: 7\n---\n# T\n\nBody.\n\n## Check yourself\n\n1. **What?**\n<details><summary>Answer</summary>\n\nThat.\n</details>\n\n2. Why?\n<details><summary>Answer</summary>Because.</details>\n\n## Sources\n\n- x\n`;
     const l = parseLesson("x.md", raw)!;
-    expect(l).toMatchObject({ module: "9.9", title: "T", minutes: 7 });
+    expect(l).toMatchObject({ module: "9.9", title: "T", minutes: 1 }); // computed from the text; the typed "minutes: 7" is ignored
     const { main, checks } = splitChecks(l.body);
     expect(checks).toEqual([{ q: "What?", a: "That." }, { q: "Why?", a: "Because." }]);
     expect(main).toContain("## Sources");
     expect(main).not.toContain("Check yourself");
+  });
+
+  it("computes reading time from the prose at 220 words a minute, leaving out fenced code", () => {
+    const words = (n: number) => Array(n).fill("word").join(" ");
+    expect(readMinutes("")).toBe(1);
+    expect(readMinutes(words(220))).toBe(1);
+    expect(readMinutes(words(221))).toBe(2);
+    expect(readMinutes(`${words(220)}\n\n\`\`\`python\n${words(500)}\n\`\`\`\n`)).toBe(1);
   });
 });
 

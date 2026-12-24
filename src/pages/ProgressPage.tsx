@@ -1,10 +1,10 @@
-import { Download, Flame, Hammer, Layers, NotebookPen, RotateCcw, Trophy, Upload, X } from "lucide-react";
+import { Download, Hammer, Layers, NotebookPen, RotateCcw, Trophy, Upload, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { LEVELS, PROJECTS, TOTAL_SESSIONS, moduleById, projectById } from "../curriculum";
 import { lessonFor, splitChecks } from "../curriculum/lessons";
 import { useChatSource } from "../chat/store";
-import { isLevelDone, levelFraction, projectsShipped, sessionsDone, streak, today, useProgress } from "../state/progress";
+import { isLevelDone, levelFraction, projectsShipped, sessionsDone, today, useProgress } from "../state/progress";
 import { Meter, PhaseIcon, phaseStyle } from "../ui/bits";
 
 const WEEKS = 26;
@@ -33,7 +33,6 @@ export function ProgressPage() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState("");
   const done = sessionsDone(p);
-  const st = streak(p.days);
   const activeDays = Object.values(p.days).filter((n) => n > 0).length;
   const review = Object.entries(p.checks)
     .filter(([, v]) => v === false)
@@ -53,7 +52,6 @@ export function ProgressPage() {
     build: () => ({
       sessionsDone: done,
       totalSessions: TOTAL_SESSIONS,
-      streakDays: st,
       activeDays,
       levels: LEVELS.map((l) => `L${l.number} ${l.title}: ${Math.round(levelFraction(p, l) * 100)}%`),
       projectsShipped: projectsShipped(p),
@@ -92,7 +90,6 @@ export function ProgressPage() {
       </header>
 
       <div className="stat-cards">
-        <div className="card stat"><Flame size={18} className="rule-icon" /><b className="stat-big">{st}</b><span className="muted small">day streak</span></div>
         <div className="card stat"><Layers size={18} className="rule-icon" /><b className="stat-big">{done}<small>/{TOTAL_SESSIONS}</small></b><span className="muted small">sessions done</span></div>
         <div className="card stat"><Hammer size={18} className="rule-icon" /><b className="stat-big">{projectsShipped(p)}<small>/{PROJECTS.length}</small></b><span className="muted small">projects shipped</span></div>
         <div className="card stat"><Trophy size={18} className="rule-icon" /><b className="stat-big">{LEVELS.filter((l) => isLevelDone(p, l)).length}<small>/16</small></b><span className="muted small">levels done</span></div>

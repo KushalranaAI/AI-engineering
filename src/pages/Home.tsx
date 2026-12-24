@@ -4,10 +4,11 @@ import { Link } from "react-router-dom";
 import { LEVELS, MODULES, PHASES, PROJECTS, TOTAL_SESSIONS, levelByNumber, levelOfModule, levelsInPhase } from "../curriculum";
 import { useChatSource } from "../chat/store";
 import { SIMS } from "../sims/sims-list";
-import { FLOW, currentStep, dueCards, levelFraction, nextModule, projectFraction, projectStepCount, sessionsDone, streak, useProgress } from "../state/progress";
+import { FLOW, currentStep, dueCards, levelFraction, nextModule, projectFraction, projectStepCount, sessionsDone, useProgress } from "../state/progress";
 import { moduleHref } from "../ui/CourseLayout";
 import { Packet } from "../ui/Packet";
 import PathGuide from "../ui/PathGuide";
+import { FAMILY, roadmapById } from "../design/roadmaps.js";
 import type { Place } from "../design/world.js";
 
 const STEP_LABEL = { read: "Read", relate: "Relate", build: "Build", check: "Check" } as const;
@@ -85,7 +86,6 @@ export function Home() {
   const level = next ? levelOfModule(next.id) : undefined;
   const step = next ? currentStep(p, next) : "read";
   const due = dueCards(p).length;
-  const st = streak(p.days);
   const active = PROJECTS.find((pr) => {
     const f = projectFraction(p, pr.id);
     return f > 0 && f < 1;
@@ -109,7 +109,7 @@ export function Home() {
     <div className="page home">
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">Open source · runs in your browser · no account</p>
+          <p className="eyebrow">{FAMILY.name} · {roadmapById("ai")!.name}</p>
           <h1>
             Learn AI engineering by <em>building</em> it.
           </h1>
@@ -140,7 +140,7 @@ export function Home() {
 
       {started && (
         <section className="resume">
-          <h2 className="section-title">Pick up where you left off{st > 0 ? ` · ${st}-day streak` : ""}</h2>
+          <h2 className="section-title">Pick up where you left off</h2>
           <div className="resume-row">
             {next && level && (
               <Link to={next.projectId ? moduleHref(next) : `/learn/${next.id}/${step}`} className="resume-card">
@@ -165,7 +165,7 @@ export function Home() {
               <span className="grow">
                 <small>Review</small>
                 <b>{due > 0 ? `${due} card${due === 1 ? "" : "s"} to review` : "Review is clear"}</b>
-                <small>{due > 0 ? "Five minutes of recall beats an hour of re-reading." : "New cards appear as you finish levels."}</small>
+                <small>{due > 0 ? "Five minutes of recall beats an hour of re-reading." : "New cards wait in Practice as you reach each level."}</small>
               </span>
               <ArrowRight size={18} className="muted" />
             </Link>

@@ -24,10 +24,7 @@ export function CourseLayout({ level, moduleId, children }: { level: number; mod
 
   return (
     <div className="course">
-      <button className="course-toggle btn small" onClick={() => setOpen(true)} aria-label="Open the course outline">
-        <PanelLeft size={15} /> Outline
-      </button>
-      <aside className={`course-side${open ? " open" : ""}`} aria-label="Course outline">
+      <aside className={`course-side${open ? " open" : ""}`} aria-label="Path outline">
         <div className="cs-head">
           <div className="row between">
             <b>Your path</b>
@@ -83,7 +80,13 @@ export function CourseLayout({ level, moduleId, children }: { level: number; mod
         </nav>
       </aside>
       {open && <div className="course-scrim" onClick={() => setOpen(false)} />}
-      <div className="course-main">{children}</div>
+      <div className="course-main">
+        {/* small screens only: opens the outline. It sits in the column so it never covers the text. */}
+        <button className="course-toggle btn small" onClick={() => setOpen(true)} aria-label="Open the path outline">
+          <PanelLeft size={15} /> Outline
+        </button>
+        {children}
+      </div>
     </div>
   );
 }

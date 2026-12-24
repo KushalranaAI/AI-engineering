@@ -127,8 +127,8 @@ export function AiSettingsPage() {
     <div className="page narrow">
       <header className="page-head">
         <p className="eyebrow">AI explanations</p>
-        <h1>Add an AI tutor.</h1>
-        <p className="lead">Everything works without AI. Add your own key to get a tutor that sees the lesson or project on your screen, explains it another way, quizzes you and reviews your answers.</p>
+        <h1>Set up Ask AI.</h1>
+        <p className="lead">Everything works without AI. Add your own key and Ask AI reads the lesson or project on your screen, explains it another way, quizzes you and reviews your answers.</p>
       </header>
 
       {status === "locked" && <UnlockCard />}
@@ -293,7 +293,7 @@ export function AiSettingsPage() {
             <li>Running locally, you can keep the key in a <code>.env</code> file instead: it never reaches the browser at all. Otherwise nothing is stored on any server. It's sent only to the provider you choose{relay ? ", and to Azure through this app's own local server on your computer" : ""}, and never put in share links, exports or the repository.</li>
             <li>What encryption protects against: someone copying your browser's storage or profile files, or another website reading it. Only this site can use the saved key.</li>
             <li>What it can't protect against: a browser extension or malicious code that runs <i>inside this page</i> while the key is unlocked can ask the browser to use it. That's why this site loads no third-party scripts and restricts what the page may run or connect to. Use a passphrase on shared computers, and give the key a low spending limit.</li>
-            <li>Each tutor message is one API call billed to your account. Nothing is sent until you send a message or click a tutor button such as "Quiz me".</li>
+            <li>Each Ask AI message is one API call billed to your account. Nothing is sent until you send a message or click an Ask AI button such as "Quiz me".</li>
           </ul>
         </div>
       </details>

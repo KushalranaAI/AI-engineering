@@ -59,15 +59,15 @@ export function Weight({ value }: { value: number }) {
 }
 
 /* ---------- theme ---------- */
-/** Dark is the default (the family look). Light is an opt-in; an old "system" choice falls back to dark. */
+/** Day is the default (the family look). Night is an opt-in; an old "system" choice falls back to day. */
 type Theme = "dark" | "light";
 const THEME_KEY = "ai-path:theme";
 
 function readTheme(): Theme {
   try {
-    return localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
+    return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
   } catch {
-    return "dark";
+    return "light";
   }
 }
 
@@ -98,7 +98,7 @@ export function ThemeToggle() {
   );
 }
 
-/** a button that opens the tutor with a question about the current screen */
+/** a button that opens Ask AI with a question about the current screen */
 export function AskButton({ question, label, className = "btn small" }: { question: string; label: string; className?: string }) {
   const { pathname } = useLocation();
   const ask = useChat((s) => s.ask);

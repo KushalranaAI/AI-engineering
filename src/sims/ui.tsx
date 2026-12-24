@@ -202,7 +202,7 @@ export function SimFrame({ controls, children, readouts, explain, realLife, tool
             {toolbar && <div className="sim-toolbar">{toolbar}</div>}
             {children}
           </section>
-          <kr-guide className="kr-host" name="relay" size={84} aria-live="polite">
+          <kr-guide className="kr-host" aria-live="polite">
             <div className="sim-explain-body">{explain}</div>
           </kr-guide>
           {realLife && (

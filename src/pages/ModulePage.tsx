@@ -71,7 +71,7 @@ function ModuleFlow({ m, step: urlStep }: { m: Module; step?: FlowStep }) {
     p.setFlow(m.id, "check", true);
     p.setModuleDone(m.id, true);
     setCelebrate(true);
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) confetti({ particleCount: 90, spread: 70, origin: { y: 0.8 }, disableForReducedMotion: true, colors: ["#2457f5", "#16a34a", "#f59e0b", "#e11d48"] });
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) confetti({ particleCount: 90, spread: 70, origin: { y: 0.8 }, disableForReducedMotion: true, colors: ["#0071e3", "#2997ff", "#8e8e93", "#d2d2d7"] });
   };
 
   useChatSource("lesson", {
@@ -185,10 +185,9 @@ function ReadStep({ m, lessonBody, minutes }: { m: Module; lessonBody: string; m
   const p = useProgress();
   return (
     <>
-      <kr-guide className="kr-announce" name="pip">
-        {minutes ? `About ${minutes} minutes. ` : ""}Read this one so you can explain it. Do the "Try it" before opening its answer. At the Check step I'll ask you questions, and you answer before you see the answers.
-      </kr-guide>
-      {lessonBody ? <Markdown className="lesson-prose">{lessonBody.replace(/^# .+\n+/, "")}</Markdown> : <p className="muted">The written lesson for this module isn't in yet. Use the topics below and ask the tutor to teach them.</p>}
+      <kr-guide className="kr-announce" />
+      {minutes ? <p className="read-time"><Clock size={14} aria-hidden /> {minutes} min read</p> : null}
+      {lessonBody ? <Markdown className="lesson-prose">{lessonBody.replace(/^# .+\n+/, "")}</Markdown> : <p className="muted">The written lesson for this module isn't in yet. Use the topics below and use Ask AI to teach them.</p>}
       <section className="panel">
         <h3>Can you explain these without your notes?</h3>
         <ul className="checklist">
@@ -217,7 +216,7 @@ function RelateStep({ m, practice }: { m: Module; practice?: Practice }) {
         <Lightbulb size={18} aria-hidden />
         <div>
           <b>No everyday example written for this module yet</b>
-          <span>Ask the tutor for one, then write it in your own words below.</span>
+          <span>Use Ask AI for one, then write it in your own words below.</span>
         </div>
       </div>
     );
@@ -250,7 +249,7 @@ function RelateStep({ m, practice }: { m: Module; practice?: Practice }) {
         ))}
       </div>
       <NotesBox id={m.id} title="Explain it back" placeholder="In two or three sentences, explain the concept to a colleague using your own example. If you can't, re-read the part of the lesson that's fuzzy." />
-      <AskButton question={`Here's my explanation of ${m.title}. Is it accurate? What's missing?`} label="Check my explanation with the tutor" />
+      <AskButton question={`Here's my explanation of ${m.title}. Is it accurate? What's missing?`} label="Check my explanation with Ask AI" />
     </>
   );
 }
@@ -267,7 +266,7 @@ function BuildStep({ m, practice }: { m: Module; practice?: Practice }) {
         <Hammer size={18} aria-hidden />
         <div>
           <b>No build task written for this module yet</b>
-          <span>Ask the tutor to design a 60-minute build that exercises the topics, then do it.</span>
+          <span>Use Ask AI to design a 60-minute build that exercises the topics, then do it.</span>
         </div>
       </div>
     );
@@ -374,10 +373,14 @@ function CheckStep({ m, checks }: { m: Module; checks: { q: string; a: string }[
   const got = checks.filter((_, i) => p.checks[`${m.id}:${i}`] === true).length;
   return (
     <>
-      <kr-guide className="kr-announce" name="pip" mood="think">
-        Now tell it back to me. Answer each one out loud or on paper first, then reveal and grade yourself honestly. Misses go to your review list.
-      </kr-guide>
-      {checks.length === 0 && <p className="muted">No questions for this module yet. Ask the tutor to quiz you.</p>}
+      <div className="step-intro">
+        <ListChecks size={18} aria-hidden />
+        <div>
+          <b>Check yourself</b>
+          <span>Answer each question out loud or on paper first, then reveal the answer and grade yourself. Misses go to your review list.</span>
+        </div>
+      </div>
+      {checks.length === 0 && <p className="muted">No questions for this module yet. Use Ask AI to quiz you.</p>}
       <div className="quiz">
         {checks.map((c, i) => {
           const k = `${m.id}:${i}`;
@@ -406,7 +409,7 @@ function CheckStep({ m, checks }: { m: Module; checks: { q: string; a: string }[
         })}
       </div>
       {checks.length > 0 && <p className="muted small">{got} of {checks.length} solid.</p>}
-      <AskButton question={`Quiz me on module ${m.id} (${m.title}) with 3 harder, scenario-style questions. One at a time; wait for my answer.`} label="Harder questions from the tutor" className="btn" />
+      <AskButton question={`Quiz me on module ${m.id} (${m.title}) with 3 harder, scenario-style questions. One at a time; wait for my answer.`} label="Harder questions from Ask AI" className="btn" />
     </>
   );
 }

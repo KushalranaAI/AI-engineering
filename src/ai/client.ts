@@ -22,7 +22,7 @@ export const AiGuideSchema = z.object({
 
 export type AiGuide = z.infer<typeof AiGuideSchema>;
 
-const SYSTEM = `You are a friendly, precise AI engineering tutor inside "AI Engineer Path", a self-paced course.
+const SYSTEM = `You are a friendly, precise AI engineering tutor inside "Kuna Learn AI Engineering", a self-paced path.
 A learner shares some context and asks you to explain or review it.
 
 Rules:

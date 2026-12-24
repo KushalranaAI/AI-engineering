@@ -13,7 +13,8 @@ import { ProgressPage } from "./pages/ProgressPage";
 import { ProjectPage, ProjectsPage } from "./pages/ProjectPage";
 import { SprintPage } from "./pages/SprintPage";
 import { MODULES } from "./curriculum";
-import { currentStep, dueCards, nextModule, streak, useProgress } from "./state/progress";
+import { FAMILY, roadmapById } from "./design/roadmaps.js";
+import { currentStep, dueCards, nextModule, useProgress } from "./state/progress";
 import { moduleHref } from "./ui/CourseLayout";
 import { ThemeToggle } from "./ui/bits";
 import { Credit } from "./ui/Credit";
@@ -21,8 +22,11 @@ import { ErrorBoundary } from "./ui/ErrorBoundary";
 
 const StudioPage = lazy(async () => ({ default: (await import("./studio/StudioPage")).StudioPage }));
 
+/** This path's name in the family registry: the brand reads "Kuna Learn" with the path name beside it. */
+const PATH = roadmapById("ai")!.name;
+
 const LINKS = [
-  { to: "/learn", label: "Learn", icon: BookOpen, match: ["/learn", "/level"] },
+  { to: "/learn", label: "Lessons", icon: BookOpen, match: ["/learn", "/level"] },
   { to: "/projects", label: "Build", icon: Hammer, match: ["/projects", "/project"] },
   { to: "/studio", label: "Studio", icon: Network, match: ["/studio"] },
   { to: "/practice", label: "Practice", icon: Dumbbell, match: ["/practice", "/sim"] },
@@ -44,12 +48,11 @@ function Nav() {
   const { pathname } = useLocation();
   const p = useProgress();
   const due = dueCards(p).length;
-  const st = streak(p.days);
   const next = nextModule(p);
   return (
     <header className="nav">
-      <NavLink to="/" className="brand" aria-label="AI Engineer Path, home">
-        <Logo /> <span>AI Engineer Path</span>
+      <NavLink to="/" className="brand" aria-label={`${FAMILY.name} ${PATH}, home`}>
+        <Logo /> <span>{FAMILY.name} <small>{PATH}</small></span>
       </NavLink>
       <nav aria-label="Main">
         {LINKS.map(({ to, label, icon: Icon, match }) => (
@@ -68,11 +71,11 @@ function Nav() {
       <kr-lantern world="ai" href="#/practice" due={due} />
       <span className="grow" />
       <NavLink to="/progress" className={({ isActive }) => `nav-progress${isActive ? " active" : ""}`} title="Your progress">
-        <BarChart3 size={15} aria-hidden /> <span className="nav-label">{st > 0 ? `${st}-day streak` : "Progress"}</span>
+        <BarChart3 size={15} aria-hidden /> <span className="nav-label">Progress</span>
       </NavLink>
       <ThemeToggle />
-      <NavLink to="/ai" className={`ai-chip${ai ? " on" : ""}${locked ? " locked" : ""}`} title={locked ? "Your saved AI key is locked" : ai ? "The AI tutor is on" : "Add an AI key for the tutor"}>
-        {locked ? <Lock size={14} /> : <Sparkles size={14} />} <span className="nav-label">{locked ? "Unlock tutor" : ai ? "Tutor on" : "AI tutor"}</span>
+      <NavLink to="/ai" className={`ai-chip${ai ? " on" : ""}${locked ? " locked" : ""}`} title={locked ? "Your saved AI key is locked" : ai ? "Ask AI is on" : "Add an AI key to use Ask AI"}>
+        {locked ? <Lock size={14} /> : <Sparkles size={14} />} <span className="nav-label">AI settings</span>
       </NavLink>
     </header>
   );
@@ -82,8 +85,9 @@ function TitleSync() {
   const { pathname } = useLocation();
   useEffect(() => {
     const seg = pathname.split("/").filter(Boolean);
-    const names: Record<string, string> = { learn: seg[1] ? `Module ${seg[1]}` : "Learn", level: `Level ${seg[1]}`, projects: "Build", project: "Project", studio: "Agent Studio", practice: "Practice", sim: "Simulator", progress: "Progress", sprint: "100-day sprint", ai: "AI tutor" };
-    document.title = seg.length ? `${names[seg[0]] ?? "AI Engineer Path"} · AI Engineer Path` : "AI Engineer Path";
+    const names: Record<string, string> = { learn: seg[1] ? `Module ${seg[1]}` : "Lessons", level: `Level ${seg[1]}`, projects: "Build", project: "Project", studio: "Agent Studio", practice: "Practice", sim: "Simulator", progress: "Progress", sprint: "100-day sprint", ai: "AI settings" };
+    const page = names[seg[0]];
+    document.title = page ? `${page} · ${FAMILY.name} ${PATH}` : `${FAMILY.name} · ${PATH}`;
   }, [pathname]);
   return null;
 }

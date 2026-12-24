@@ -16,7 +16,7 @@ export function toPython(graph: StudioGraph, title = "My AI system"): string {
   const start = graph.nodes.find((n) => n.kind === "input");
 
   const L: string[] = [];
-  L.push(`"""${title} - exported from AI Engineer Path, Agent Studio.`);
+  L.push(`"""${title} - exported from Kuna Learn AI Engineering, Agent Studio.`);
   L.push("");
   L.push("Run:  pip install openai   then   OPENAI_API_KEY=... python app.py");
   L.push("Any OpenAI-compatible endpoint works (set base_url). Model names below are examples: pick your own.");

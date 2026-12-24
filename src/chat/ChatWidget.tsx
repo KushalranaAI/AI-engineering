@@ -61,11 +61,11 @@ export function ChatWidget() {
   return (
     <>
       {open && (
-        <section className="chat" role="dialog" aria-label="Ask the tutor">
+        <section className="chat" role="dialog" aria-label="Ask AI">
           <header className="chat-head">
             <span className="chat-avatar"><Sparkles size={15} /></span>
             <div className="grow">
-              <b>Ask the tutor</b>
+              <b>Ask AI</b>
               <span className="chat-sees" title={sources.map((s) => s.label).join("\n")}>
                 {sources.length ? `Sees: ${sources.map((s) => s.label).join(" · ")}` : "Sees: this page"}
               </span>
@@ -79,7 +79,7 @@ export function ChatWidget() {
               <div className="chat-empty">
                 <span className="empty-icon"><Lock size={20} /></span>
                 <b>Your saved key is locked</b>
-                <p>It's encrypted with your passphrase. Unlock it once and the tutor is ready until you close the browser.</p>
+                <p>It's encrypted with your passphrase. Unlock it once and Ask AI is ready until you close the browser.</p>
                 <Link className="btn primary" to="/ai" onClick={() => setOpen(false)}>Unlock</Link>
               </div>
             ) : status === "loading" ? (
@@ -88,7 +88,7 @@ export function ChatWidget() {
               <div className="chat-empty">
                 <span className="empty-icon"><KeyRound size={20} /></span>
                 <b>Connect an AI key to chat</b>
-                <p>Add your OpenAI or Anthropic key. The tutor then answers questions about whatever you have open, using your own numbers.</p>
+                <p>Add your OpenAI or Anthropic key. Ask AI then answers questions about whatever you have open, using your own numbers.</p>
                 <Link className="btn primary" to="/ai" onClick={() => setOpen(false)}>Add an AI key</Link>
                 <span className="hint">Saved encrypted in this browser, so you add it once.</span>
               </div>
@@ -135,7 +135,7 @@ export function ChatWidget() {
           )}
         </section>
       )}
-      <button className={`chat-fab${open ? " open" : ""}`} onClick={() => setOpen(!open)} aria-label={open ? "Close chat" : "Ask the tutor"} title={open ? "Close chat" : "Ask the tutor"}>
+      <button className={`chat-fab${open ? " open" : ""}`} onClick={() => setOpen(!open)} aria-label={open ? "Close chat" : "Ask AI"} title={open ? "Close chat" : "Ask AI"}>
         {open ? <X size={22} /> : <MessageCircle size={22} />}
         {!open && <span className="chat-fab-label">Ask AI</span>}
       </button>

@@ -2,12 +2,16 @@
 export interface Lesson {
   module: string;
   title: string;
+  /** reading time, computed from the text (never typed by hand) */
   minutes: number;
   body: string;
   file: string;
 }
 
 const files = import.meta.glob("../../content/**/*.md", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+
+/** Reading time at 220 words a minute, rounded up, at least 1. Fenced code blocks are not counted. */
+export const readMinutes = (markdown: string) => Math.max(1, Math.ceil(markdown.replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length / 220));
 
 export function parseLesson(file: string, raw: string): Lesson | null {
   const m = raw.replace(/^﻿/, "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
@@ -18,7 +22,7 @@ export function parseLesson(file: string, raw: string): Lesson | null {
     if (kv) meta[kv[1]] = kv[2].trim().replace(/^["']|["']$/g, "");
   }
   if (!meta.module) return null;
-  return { module: meta.module, title: meta.title ?? meta.module, minutes: Number(meta.minutes ?? 10), body: m[2].trim(), file };
+  return { module: meta.module, title: meta.title ?? meta.module, minutes: readMinutes(m[2]), body: m[2].trim(), file };
 }
 
 const LESSONS = new Map<string, Lesson>();

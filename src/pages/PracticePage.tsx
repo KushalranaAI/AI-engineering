@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { FLASHCARDS, QUESTIONS, levelByNumber, type InterviewCluster } from "../curriculum";
 import { useChatSource } from "../chat/store";
 import { SIMS, SimEmbed, simById } from "../sims";
-import { BOX_DAYS, dueCards, useProgress } from "../state/progress";
+import { BOX_DAYS, dueCards, newCards, useProgress } from "../state/progress";
 import { AskButton } from "../ui/bits";
 
 type Tab = "review" | "interview" | "sims";
@@ -48,7 +48,9 @@ export function PracticePage() {
 /* ---------- spaced repetition ---------- */
 function Review() {
   const p = useProgress();
-  const queue = useMemo(() => dueCards(p).sort((a, b) => (p.cards[a.id]?.box ?? -1) - (p.cards[b.id]?.box ?? -1) || a.level - b.level).slice(0, 30), [p.cards, p.modules, p.startLevel]); // eslint-disable-line react-hooks/exhaustive-deps
+  // due cards first (weakest box first), then cards never seen: new cards are offered here but are not "due"
+  const dueLeft = Math.min(dueCards(p).length, 30);
+  const queue = useMemo(() => [...dueCards(p).sort((a, b) => p.cards[a.id].box - p.cards[b.id].box || a.level - b.level), ...newCards(p).sort((a, b) => a.level - b.level)].slice(0, 30), [p.cards, p.modules, p.startLevel]); // eslint-disable-line react-hooks/exhaustive-deps
   const [flipped, setFlipped] = useState(false);
   const [done, setDone] = useState(0);
   const card = queue[0];
@@ -77,7 +79,7 @@ function Review() {
   return (
     <div className="review">
       <div className="review-meta">
-        <span>{queue.length} due{done ? ` · ${done} done this session` : ""}</span>
+        <span>{dueLeft} due · {queue.length - dueLeft} new{done ? ` · ${done} done this session` : ""}</span>
         <span>Level {card.level}{lvl ? ` · ${lvl.short}` : ""}</span>
       </div>
       <motion.button
@@ -176,7 +178,7 @@ function Interview() {
                   <div className="row gap">
                     <button className={`btn small${p.practiced[q.id] ? " done" : ""}`} onClick={() => p.togglePracticed(q.id)}><Check size={14} /> {p.practiced[q.id] ? "Practised" : "Mark practised"}</button>
                     <Link className="btn small ghost" to={`/level/${q.level}`}>Study it: Level {q.level}</Link>
-                    <AskButton question="Interview me on this question. Ask it, wait for my answer, then score it against the strong-answer points and ask one follow-up." label="Mock it with the tutor" />
+                    <AskButton question="Interview me on this question. Ask it, wait for my answer, then score it against the strong-answer points and ask one follow-up." label="Mock it with Ask AI" />
                   </div>
                 </motion.div>
               )}

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { LEVELS, PROJECTS, moduleOfProject } from "../curriculum";
-import { FLOW, dueCards, levelFraction, moduleFraction, nextModule, projectFraction, projectStepCount, streak, today, useProgress } from "./progress";
+import { FLOW, dueCards, levelFraction, moduleFraction, newCards, nextModule, projectFraction, projectStepCount, today, useProgress } from "./progress";
 
 beforeEach(() => useProgress.getState().reset());
 
@@ -68,27 +68,22 @@ describe("progress", () => {
   });
 });
 
-describe("streak", () => {
-  const d = (s: string) => new Date(s + "T12:00:00");
-  it("counts back from today, or from yesterday if today is empty", () => {
-    const days = { "2026-11-04": 1, "2026-11-05": 2, "2026-11-06": 1 };
-    expect(streak(days, d("2026-11-06"))).toBe(3);
-    expect(streak(days, d("2026-11-07"))).toBe(3);
-    expect(streak(days, d("2026-11-08"))).toBe(0);
-    expect(streak({}, d("2026-11-06"))).toBe(0);
-  });
-});
-
 describe("spaced repetition", () => {
-  it("makes cards from reached levels due, then pushes them out as you grade them", () => {
+  it("counts nothing as due for a new visitor: unseen cards are new, not due", () => {
     useProgress.getState().setStartLevel(4);
-    const due = dueCards(useProgress.getState());
-    expect(due.length).toBeGreaterThan(0);
-    expect(due.every((c) => c.level <= 4)).toBe(true);
-    const id = due[0].id;
+    expect(dueCards(useProgress.getState())).toEqual([]);
+    const fresh = newCards(useProgress.getState());
+    expect(fresh.length).toBeGreaterThan(0);
+    expect(fresh.every((c) => c.level <= 4)).toBe(true);
+  });
+
+  it("counts a card as due only after it has been answered once and its date has come", () => {
+    useProgress.getState().setStartLevel(4);
+    const id = newCards(useProgress.getState())[0].id;
     useProgress.getState().gradeCard(id, "good");
+    expect(newCards(useProgress.getState()).some((c) => c.id === id)).toBe(false);
     expect(dueCards(useProgress.getState()).some((c) => c.id === id)).toBe(false);
     useProgress.getState().gradeCard(id, "again");
-    expect(dueCards(useProgress.getState()).some((c) => c.id === id)).toBe(true);
+    expect(dueCards(useProgress.getState()).map((c) => c.id)).toEqual([id]);
   });
 });
